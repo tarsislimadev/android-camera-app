@@ -32,8 +32,6 @@ jobs:
 
     - name: Setup Android SDK
       uses: android-actions/setup-android@v4
-      with:
-        cmdline-tools-version: 16.0
 
     - name: Cache Gradle packages
       uses: actions/cache@v4
