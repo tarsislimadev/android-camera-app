@@ -116,12 +116,18 @@ class SecondFragment : Fragment() {
         _binding = null
     }
 
+    @OptIn(androidx.camera.core.ExperimentalGetImage::class)
     private inner class QRCodeAnalyzer(private val listener: (String) -> Unit) : ImageAnalysis.Analyzer {
 
         private val scanner = BarcodeScanning.getClient()
 
+        @OptIn(androidx.camera.core.ExperimentalGetImage::class)
+        @Suppress("UnsafeOptInUsageError")
+        private fun getImage(proxy: ImageProxy) = proxy.image
+
+        @OptIn(androidx.camera.core.ExperimentalGetImage::class)
         override fun analyze(imageProxy: ImageProxy) {
-            val mediaImage = imageProxy.image
+            val mediaImage = getImage(imageProxy)
             if (mediaImage != null) {
                 val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
 
