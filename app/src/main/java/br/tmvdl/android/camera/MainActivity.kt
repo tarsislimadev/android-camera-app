@@ -1,7 +1,6 @@
 package br.tmvdl.android.camera
 
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
@@ -27,10 +26,6 @@ class MainActivity : AppCompatActivity() {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
-
-        binding.fab.setOnClickListener { view ->
-            showConnectionQRCode()
-        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -53,10 +48,5 @@ class MainActivity : AppCompatActivity() {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
         return navController.navigateUp(appBarConfiguration)
                 || super.onSupportNavigateUp()
-    }
-
-    private fun showConnectionQRCode() {
-        val qrDialog = QRCodeDialogFragment.newInstance()
-        qrDialog.show(supportFragmentManager, QRCodeDialogFragment.TAG)
     }
 }

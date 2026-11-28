@@ -13,7 +13,6 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.navigation.fragment.findNavController
 import br.tmvdl.android.camera.databinding.FragmentSecondBinding
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
@@ -30,7 +29,6 @@ class SecondFragment : Fragment() {
     private var imageAnalyzer: ImageAnalysis? = null
     private lateinit var cameraExecutor: ExecutorService
     private var webRTCService: WebRTCService? = null
-    private var isStreaming = false
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -59,18 +57,6 @@ class SecondFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        binding.buttonSecond.setOnClickListener {
-            findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
-        }
-
-        binding.buttonStartStream.setOnClickListener {
-            startWebRTCStream()
-        }
-
-        binding.buttonStopStream.setOnClickListener {
-            stopWebRTCStream()
-        }
 
         cameraExecutor = Executors.newSingleThreadExecutor()
         webRTCService = WebRTCService(requireContext())
@@ -119,50 +105,12 @@ class SecondFragment : Fragment() {
         }, ContextCompat.getMainExecutor(requireContext()))
     }
 
-    private fun startWebRTCStream() {
-        if (!isStreaming) {
-            webRTCService?.createPeerConnection()
-
-            val videoSink = object : VideoSink {
-                override fun onFrame(frame: VideoFrame?) {
-                    // Handle video frame for streaming
-                }
-            }
-
-            webRTCService?.startVideoCapture(videoSink)
-
-            webRTCService?.createOffer { sessionDescription ->
-                Log.d(TAG, "Created offer: ${sessionDescription.description}")
-                // In a real implementation, you would send this offer to a signaling server
-                // and exchange it with a remote peer
-            }
-
-            isStreaming = true
-            binding.buttonStartStream.isEnabled = false
-            binding.buttonStopStream.isEnabled = true
-
-            Toast.makeText(requireContext(), "WebRTC stream started", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun stopWebRTCStream() {
-        if (isStreaming) {
-            webRTCService?.stopVideoCapture()
-            isStreaming = false
-            binding.buttonStartStream.isEnabled = true
-            binding.buttonStopStream.isEnabled = false
-
-            Toast.makeText(requireContext(), "WebRTC stream stopped", Toast.LENGTH_SHORT).show()
-        }
-    }
-
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
         ContextCompat.checkSelfPermission(requireContext(), it) == PackageManager.PERMISSION_GRANTED
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        stopWebRTCStream()
         webRTCService?.dispose()
         cameraExecutor.shutdown()
         _binding = null

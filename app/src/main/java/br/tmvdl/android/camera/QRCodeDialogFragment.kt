@@ -1,7 +1,6 @@
 package br.tmvdl.android.camera
 
 import android.app.Dialog
-import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -42,15 +41,6 @@ class QRCodeDialogFragment : DialogFragment() {
         generateConnectionData()
         generateQRCode()
         startCameraStream()
-
-        binding.buttonClose.setOnClickListener {
-            stopCameraStream()
-            dismiss()
-        }
-
-        binding.buttonShare.setOnClickListener {
-            shareConnectionInfo()
-        }
     }
 
     private fun initializeWebRTC() {
@@ -112,17 +102,6 @@ class QRCodeDialogFragment : DialogFragment() {
         } catch (e: WriterException) {
             Toast.makeText(requireContext(), "Error generating QR code", Toast.LENGTH_SHORT).show()
         }
-    }
-
-    private fun shareConnectionInfo() {
-        val shareIntent = Intent().apply {
-            action = Intent.ACTION_SEND
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, "Join my camera stream: $connectionUrl")
-            putExtra(Intent.EXTRA_SUBJECT, "Camera Stream Connection")
-        }
-
-        startActivity(Intent.createChooser(shareIntent, "Share connection"))
     }
 
     override fun onStart() {
