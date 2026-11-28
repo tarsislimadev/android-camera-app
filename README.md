@@ -5,7 +5,8 @@ A WebRTC-based camera streaming application built with Kotlin and Android Jetpac
 ## Features
 
 - **Camera Preview**: Live camera preview using CameraX
-- **WebRTC Streaming**: Peer-to-peer video streaming capabilities
+- **Take Pictures**: Single floating action button captures a JPEG to the gallery
+- **WebRTC Streaming**: Peer-to-peer video streaming capabilities (service layer)
 - **QR Code Scanning**: Scan QR codes to connect to other devices
 - **QR Code Generation**: Generate QR codes to share connection details
 - **Material Design**: Modern Android UI with Navigation Component
@@ -26,18 +27,13 @@ A WebRTC-based camera streaming application built with Kotlin and Android Jetpac
 ## Usage
 
 ### Camera Preview
-- Open the app to view live camera feed
-- Navigate between camera preview and QR code functionality using the bottom navigation
+- Open the app to view the live camera feed
+- Tap the floating action button (bottom-right) to take a picture
+- Captured photos are saved to `Pictures/CameraApp` and appear in the gallery
 
 ### WebRTC Streaming
-1. Go to the QR Code section
-2. Tap the "Generate QR Code" button to create a connection QR code
-3. Share the QR code with another device
-4. The other device can scan the QR code to establish a WebRTC connection
-
-### QR Code Scanning
-- Use the QR scanner to scan connection codes from other devices
-- The app will automatically attempt to establish a WebRTC connection
+- The WebRTC service and QR code generation/scanning code remain available
+- The previous on-screen buttons (navigation, stream start/stop, share/close) have been removed in favor of the single capture button
 
 ## Build from Source
 
@@ -65,8 +61,8 @@ A WebRTC-based camera streaming application built with Kotlin and Android Jetpac
 ## Architecture
 
 - **MainActivity**: Main navigation host
-- **FirstFragment**: Camera preview using CameraX
-- **SecondFragment**: QR code scanning and WebRTC controls
+- **FirstFragment**: Camera preview using CameraX with the capture floating action button
+- **SecondFragment**: QR code scanning (WebRTC controls removed from the UI)
 - **QRCodeDialogFragment**: Connection QR code generation
 - **WebRTCService**: WebRTC peer connection management
 

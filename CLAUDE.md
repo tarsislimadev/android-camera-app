@@ -31,10 +31,10 @@ chmod +x gradlew
 ## Architecture
 
 ### Navigation Structure
-- **MainActivity**: Main activity using Navigation Component with toolbar and FAB
-- **FirstFragment**: Camera preview functionality using CameraX
-- **SecondFragment**: QR code scanning and WebRTC streaming controls
-- **QRCodeDialogFragment**: QR code generation for connection sharing
+- **MainActivity**: Main activity using Navigation Component with toolbar
+- **FirstFragment**: Camera preview functionality using CameraX, with a single floating action button for taking pictures
+- **SecondFragment**: QR code scanning (WebRTC/stream buttons removed from the UI)
+- **QRCodeDialogFragment**: QR code generation for connection sharing (share/close buttons removed)
 
 ### Key Components
 
@@ -45,7 +45,7 @@ chmod +x gradlew
 - Uses Google STUN servers for ICE connectivity
 
 #### Camera Integration
-- **FirstFragment**: Basic camera preview using CameraX library
+- **FirstFragment**: Camera preview using CameraX plus an `ImageCapture` use case wired to the capture FAB; photos are saved to `Pictures/CameraApp` via MediaStore
 - **SecondFragment**: Camera with ML Kit barcode scanning
 - **QRCodeDialogFragment**: WebRTC video capture integration
 
@@ -96,6 +96,7 @@ br.tmvdl.android.camera/
 ### Development Notes
 
 - All fragments use view binding for type-safe view access
+- The app exposes a single floating action button (capture) and no other buttons
 - Camera operations run on background executor threads
 - WebRTC operations use single-threaded executor
 - Proper lifecycle management for camera and WebRTC resources
